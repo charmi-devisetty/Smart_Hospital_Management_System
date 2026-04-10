@@ -10,7 +10,7 @@ export const SocketProvider = ({ children }) => {
 
   useEffect(() => {
     if (user) {
-      socketRef.current = io('http://localhost:5000', { transports: ['websocket'] });
+      socketRef.current = io('https://smart-hospital-management-system-jrja.onrender.com', { transports: ['websocket'] });
       socketRef.current.emit('join', user._id);
       return () => socketRef.current?.disconnect();
     }
